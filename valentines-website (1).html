@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Quicksand:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --rose-pink: #ff6b9d;
+            --deep-rose: #c44569;
+            --soft-peach: #ffc7d8;
+            --cream: #fff5f7;
+            --gold: #ffd700;
+            --text-dark: #2d2d2d;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe5f0 50%, #ffd6e8 100%);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Floating hearts background */
+        .hearts-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: rgba(255, 107, 157, 0.3);
+            animation: float 15s infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 20px rgba(255, 107, 157, 0.1);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--deep-rose);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--rose-pink);
+            transform: translateY(-2px);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--rose-pink);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            color: var(--deep-rose);
+            margin-bottom: 1rem;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            animation: fadeInUp 1s ease-out 0.3s backwards;
+        }
+
+        .heart-button {
+            margin-top: 2rem;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, var(--rose-pink), var(--deep-rose));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            animation: fadeInUp 1s ease-out 0.6s backwards;
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.3);
+        }
+
+        .heart-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 107, 157, 0.4);
+        }
+
+        /* Section styling */
+        section {
+            min-height: 100vh;
+            padding: 8rem 2rem 4rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            text-align: center;
+            color: var(--deep-rose);
+            margin-bottom: 3rem;
+            animation: fadeIn 1s ease-out;
+        }
+
+        /* Love Letter Section */
+        .letter-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(255, 107, 157, 0.2);
+            position: relative;
+            animation: slideInUp 1s ease-out;
+        }
+
+        .letter-container::before {
+            content: '💌';
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 3rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        .letter-text {
+            font-size: 1.2rem;
+            line-height: 2;
+            color: var(--text-dark);
+            text-align: left;
+            margin-bottom: 2rem;
+        }
+
+        .signature {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            text-align: right;
+            color: var(--deep-rose);
+            font-style: italic;
+        }
+
+        /* Photo Gallery Section */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .photo-card {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s;
+            cursor: pointer;
+            background: linear-gradient(135deg, #ffd6e8, #ffb8d2);
+            aspect-ratio: 3 / 4;   
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .photo-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 20px 50px rgba(255, 107, 157, 0.3);
+        }
+
+        .photo-placeholder {
+            font-size: 1rem;
+            color: var(--deep-rose);
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .photo-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;   /* 🔑 shows full image */
+            background: #ffe6ef;   /* optional soft bg */
+        }
+
+
+        /* Reasons Section */
+        .reasons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .reason-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.1);
+            cursor: pointer;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .reason-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--rose-pink), var(--deep-rose));
+            transform: scaleX(0);
+            transition: transform 0.4s;
+        }
+
+        .reason-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .reason-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(255, 107, 157, 0.2);
+        }
+
+        .reason-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--soft-peach);
+            font-weight: 700;
+        }
+
+        .reason-text {
+            font-size: 1.2rem;
+            color: var(--text-dark);
+            margin-top: 1rem;
+            line-height: 1.6;
+        }
+
+        .reason-hidden {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .reason-visible {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.6s ease-out;
+        }
+
+        /* Interactive Game Section */
+        .game-container {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .love-meter {
+            width: 100%;
+            height: 50px;
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            margin: 2rem 0;
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.2);
+        }
+
+        .love-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--rose-pink), var(--deep-rose), var(--gold));
+            width: 0%;
+            transition: width 2s ease-out;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 1rem;
+            color: white;
+            font-weight: 700;
+        }
+
+        .game-button {
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, var(--rose-pink), var(--deep-rose));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 0.5rem;
+            box-shadow: 0 5px 20px rgba(255, 107, 157, 0.3);
+        }
+
+        .game-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.4);
+        }
+
+        .game-message {
+            font-size: 1.5rem;
+            color: var(--deep-rose);
+            margin-top: 2rem;
+            font-weight: 600;
+            min-height: 60px;
+        }
+
+        /* Memory Game Styles */
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            max-width: 400px;
+            margin: 2rem auto;
+        }
+
+        .memory-card {
+            aspect-ratio: 1;
+            background: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 107, 157, 0.2);
+            position: relative;
+        }
+
+        .memory-card:hover {
+            transform: scale(1.05);
+        }
+
+        .memory-card.flipped {
+            background: linear-gradient(135deg, var(--soft-peach), var(--rose-pink));
+        }
+
+        .memory-card.matched {
+            background: linear-gradient(135deg, var(--rose-pink), var(--deep-rose));
+            animation: pulse 0.5s;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .memory-card .card-back {
+            position: absolute;
+            backface-visibility: hidden;
+        }
+
+        /* Quiz Styles */
+        .quiz-option {
+            padding: 1rem 2rem;
+            background: white;
+            border: 2px solid var(--soft-peach);
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+        }
+
+        .quiz-option:hover {
+            background: var(--soft-peach);
+            transform: translateX(10px);
+        }
+
+        .quiz-option.correct {
+            background: linear-gradient(135deg, #98fb98, #90ee90);
+            border-color: #4caf50;
+        }
+
+        .quiz-option.wrong {
+            background: linear-gradient(135deg, #ffcccb, #ff9999);
+            border-color: #f44336;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                gap: 1rem;
+                padding: 1rem;
+            }
+
+            nav a {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating hearts background -->
+    <div class="hearts-bg" id="heartsContainer"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#hero">Home</a>
+        <a href="#letter">Love Letter</a>
+        <a href="#gallery">Our Moments</a>
+        <a href="#reasons">Why I Love You</a>
+        <a href="#game">Play With Me</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <h1>To My Beautiful Valentine</h1>
+        <p>Every moment with you is magic ✨</p>
+        <button class="heart-button" onclick="scrollToLetter()">Read My Letter 💖</button>
+    </section>
+
+    <!-- Love Letter Section -->
+    <section id="letter">
+        <div class="container">
+            <h2 class="section-title">My Love Letter to You</h2>
+            <div class="letter-container">
+                <div class="letter-text">
+                    <p>My Momo,</p>
+                    <br>
+                    <p>On this special Valentine's Day, I want you to know that you are the sunshine that brightens my days and the stars that light up my nights. Every moment with you feels like a beautiful dream I never want to wake up from.</p>
+                    <br>
+                    <p>Your smile makes my heart skip a beat, your laugh is my favorite music and also your gaal dewa, and your love is the greatest gift I could ever receive. You make everything in life more beautiful, more meaningful, and more wonderful.</p>
+                    <br>
+                    <p>Thank you for being you, for loving me, and for making everyday the best day of my life. I can't wait to create a million more memories with you.</p>
+                    <br>
+                    <p>Happy Valentine's Day, my love. I love you alotttttttttttttt putuuuu you'll always be my baby. 💕</p>
+                </div>
+                <div class="signature">Forever Your Saheb (bubu)</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo Gallery Section -->
+    <section id="gallery">
+        <div class="container">
+            <h2 class="section-title">Our Beautiful Moments 📸</h2>
+            <div class="gallery">
+                <div class="photo-card">
+                    <div class="photo-placeholder">
+                        <img src="photo/facehold.JPG" alt="fav1">
+                    </div>
+                </div>
+                <div class="photo-card">
+                    <div class="photo-placeholder">
+                       <img src="photo/a46nabami.JPG" alt="fav">
+                     </div>
+                </div>
+                <div class="photo-card">
+                    <div class="photo-placeholder">
+                        <img src="photo/cask.png" alt="cask">
+                    </div>
+                </div>
+                <div class="photo-card">
+                    <div class="photo-placeholder">
+                        <img src="photo/anushacharlie.JPG" alt="forever">
+                        
+                        
+                    </div>
+                </div>
+                <div class="photo-card">
+                    <div class="photo-placeholder">
+                        <img src="photo/concert.JPG" alt="concert">
+                    </div>
+                </div>
+                <div class="photo-card">
+                    <div class="photo-placeholder">
+                        <img src="photo/barrageboatride.JPG" alt="adventure">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reasons I Love You Section -->
+    <section id="reasons">
+        <div class="container">
+            <h2 class="section-title">Reasons Why I Love You 💝</h2>
+            <p style="text-align: center; font-size: 1.2rem; color: var(--deep-rose); margin-bottom: 2rem;">
+                Click each card to reveal a reason! 
+            </p>
+            <div class="reasons-grid">
+                <div class="reason-card" onclick="revealReason(this, 'Your smile lights up my entire world')">
+                    <div class="reason-number">#1</div>
+                    <div class="reason-text reason-hidden">You make me feel like home</div>
+                </div>
+                <div class="reason-card" onclick="revealReason(this, 'You make me laugh even on my worst days')">
+                    <div class="reason-number">#2</div>
+                    <div class="reason-text reason-hidden">You appriciate me when no one does</div>
+                </div>
+                <div class="reason-card" onclick="revealReason(this, 'Your kindness and compassion inspire me')">
+                    <div class="reason-number">#3</div>
+                    <div class="reason-text reason-hidden">You tolerate me and my nuisance hehe</div>
+                </div>
+                <div class="reason-card" onclick="revealReason(this, 'You understand me like no one else')">
+                    <div class="reason-number">#4</div>
+                    <div class="reason-text reason-hidden">You listen to me, you understand me like no one else</div>
+                </div>
+                <div class="reason-card" onclick="revealReason(this, 'You make every ordinary moment extraordinary')">
+                    <div class="reason-number">#5</div>
+                    <div class="reason-text reason-hidden">You love me for who I am</div>
+                </div>
+                <div class="reason-card" onclick="revealReason(this, 'Your beautiful soul shines from within')">
+                    <div class="reason-number">#6</div>
+                    <div class="reason-text reason-hidden">Your beautiful smile makes everything better</div>
+                </div>
+                <div class="reason-card" onclick="revealReason(this, 'You support my dreams unconditionally')">
+                    <div class="reason-number">#7</div>
+                    <div class="reason-text reason-hidden">You give me lotssss of ador and gulugulus</div>
+                </div>
+                <div class="reason-card" onclick="revealReason(this, 'Being with you feels like coming home')">
+                    <div class="reason-number">#8</div>
+                    <div class="reason-text reason-hidden">bokish ou but I love it,love when you shashon me</div>
+                </div>
+                <div class="reason-card" onclick="revealReason(this, 'You are my best friend and soulmate')">
+                    <div class="reason-number">#9</div>
+                    <div class="reason-text reason-hidden">You are my best friend and the only love of my life, always</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Games Section -->
+    <section id="game">
+        <div class="container">
+            <h2 class="section-title">Let's Play Together! 💖</h2>
+            
+            <!-- Game 1: Love Meter -->
+            <div class="game-container" style="margin-bottom: 4rem;">
+                <h3 style="font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--deep-rose); margin-bottom: 1rem;">How Much Do I Love You?</h3>
+                <p style="font-size: 1.2rem; margin-bottom: 2rem;">Click the button to fill the love meter!</p>
+                <div class="love-meter">
+                    <div class="love-fill" id="loveFill">0%</div>
+                </div>
+                <button class="game-button" onclick="fillLoveMeter()">Fill My Heart! 💕</button>
+                <button class="game-button" onclick="resetLoveMeter()">Reset</button>
+                <div class="game-message" id="gameMessage"></div>
+            </div>
+
+            <!-- Game 2: Virtual Kiss Counter -->
+            <div class="game-container" style="margin-bottom: 4rem;">
+                <h3 style="font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--deep-rose); margin-bottom: 1rem;">Virtual Kisses 💋</h3>
+                <p style="font-size: 1.2rem; margin-bottom: 2rem;">Click the lips to send me kisses!</p>
+                <div style="font-size: 5rem; cursor: pointer; margin: 2rem 0;" onclick="sendKiss()">💋</div>
+                <div style="font-size: 2rem; color: var(--deep-rose); font-weight: 700; margin: 1rem 0;">
+                    <span id="kissCount">0</span> Kisses Sent!
+                </div>
+                <div class="game-message" id="kissMessage" style="min-height: 40px;"></div>
+            </div>
+
+            <!-- Game 3: Memory Matching Game -->
+            <div class="game-container" style="margin-bottom: 4rem;">
+                <h3 style="font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--deep-rose); margin-bottom: 1rem;">Love Memory Game ❤️</h3>
+                <p style="font-size: 1.2rem; margin-bottom: 2rem;">Find all the matching pairs!</p>
+                <div id="memoryGrid" class="memory-grid"></div>
+                <button class="game-button" onclick="startMemoryGame()" style="margin-top: 1rem;">New Game</button>
+                <div class="game-message" id="memoryMessage"></div>
+            </div>
+
+            <!-- Game 4: Love Quiz -->
+            <div class="game-container" style="margin-bottom: 4rem;">
+                <h3 style="font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--deep-rose); margin-bottom: 1rem;">How Well Do You Know Me? 💝</h3>
+                <div id="quizContainer">
+                    <div class="quiz-question" id="quizQuestion" style="font-size: 1.3rem; margin: 2rem 0; color: var(--text-dark);"></div>
+                    <div id="quizOptions" style="display: flex; flex-direction: column; gap: 1rem; max-width: 400px; margin: 0 auto;"></div>
+                    <div class="game-message" id="quizMessage"></div>
+                    <button class="game-button" onclick="startQuiz()" id="quizStartBtn">Start Quiz!</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Final Love Letter Section -->
+    <section id="final-letter" style="background: linear-gradient(135deg, var(--deep-rose), var(--rose-pink)); padding: 8rem 2rem;">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">One More Thing... 💌</h2>
+            <div class="letter-container" style="box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);">
+                <div class="letter-text">
+                    <p>My Dearest,</p>
+                    <br>
+                    <p>As you reach the end of this little website I made for you, I want you to know that this is just something i tired to make , ektu AI ero help niyechi .</p>
+                    <br>
+                    <p>You are my everything - my best friend, my partner, my soulmate. Thank you for making me feel like home,thanks for loving this stupid kid who thought no one can love him,thanks for tolerating me,thanks for always staying by my side.Erom ei sarajibon pashe thakish amr , kichu bhul krle bokish , marish , sudhre dish sudhu chere jash na...roj tor preme pore jai ami putu , I LOVE YOU PUTU.</p>
+                    <br>
+                    <p>Thank you for being you. Thank you for choosing me. Thank you for making me the happiest.</p>
+                    <br>
+                    <p>Here's to us, to our love, and to all the beautiful moments yet to come. I love you more than words could ever express, today and always and forever.</p>
+                    <br>
+                    <p style="text-align: center; font-size: 1.5rem; color: var(--rose-pink); margin-top: 2rem;">Happy Valentine's Day, My PUTU baby ❤️✨</p>
+                </div>
+                <div class="signature">All My Love, Forever and Always</div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Create floating hearts
+        function createHeart() {
+            const heartsContainer = document.getElementById('heartsContainer');
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            heartsContainer.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 20000);
+        }
+
+        // Create initial hearts
+        for (let i = 0; i < 15; i++) {
+            setTimeout(createHeart, i * 1000);
+        }
+
+        // Continuously create new hearts
+        setInterval(createHeart, 3000);
+
+        // Smooth scroll to letter
+        function scrollToLetter() {
+            document.getElementById('letter').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Reveal reason on click
+        function revealReason(card, reason) {
+            const textElement = card.querySelector('.reason-text');
+            if (textElement.classList.contains('reason-hidden')) {
+                textElement.classList.remove('reason-hidden');
+                textElement.classList.add('reason-visible');
+            }
+        }
+
+        // Love meter game
+        let loveLevel = 0;
+        const messages = [
+            "Just getting started... 💕",
+            "Love is growing! 💖",
+            "Halfway to infinite love! 💗",
+            "So much love! 💝",
+            "Almost at maximum love! 💞",
+            "INFINITE LOVE! My heart is overflowing! 💘✨🌟"
+        ];
+
+        function fillLoveMeter() {
+            const loveFill = document.getElementById('loveFill');
+            const gameMessage = document.getElementById('gameMessage');
+            
+            if (loveLevel < 100) {
+                loveLevel += 20;
+                if (loveLevel > 100) loveLevel = 100;
+                
+                loveFill.style.width = loveLevel + '%';
+                loveFill.textContent = loveLevel + '%';
+                
+                const messageIndex = Math.min(Math.floor(loveLevel / 20), messages.length - 1);
+                gameMessage.textContent = messages[messageIndex];
+                
+                if (loveLevel === 100) {
+                    createHeartBurst();
+                }
+            }
+        }
+
+        function resetLoveMeter() {
+            loveLevel = 0;
+            const loveFill = document.getElementById('loveFill');
+            const gameMessage = document.getElementById('gameMessage');
+            loveFill.style.width = '0%';
+            loveFill.textContent = '0%';
+            gameMessage.textContent = '';
+        }
+
+        function createHeartBurst() {
+            const heartsContainer = document.getElementById('heartsContainer');
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.innerHTML = '💖';
+                    heart.style.left = (Math.random() * 100) + '%';
+                    heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                    heart.style.animationDuration = '3s';
+                    heartsContainer.appendChild(heart);
+
+                    setTimeout(() => heart.remove(), 3000);
+                }, i * 100);
+            }
+        }
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Game 2: Virtual Kiss Counter
+        let kissCount = 0;
+        const kissMessages = [
+            "Aww, sweet! 💕",
+            "More kisses please! 😘",
+            "I love your kisses! 💋",
+            "You're making me blush! 🥰",
+            "Can't get enough! 💖",
+            "You're the best! 😍",
+            "So many kisses! 💝",
+            "My heart is melting! 🫠",
+            "Keep them coming! 💞",
+            "You're spoiling me! 😊"
+        ];
+
+        function sendKiss() {
+            kissCount++;
+            document.getElementById('kissCount').textContent = kissCount;
+            const kissMessage = document.getElementById('kissMessage');
+            const randomMessage = kissMessages[Math.floor(Math.random() * kissMessages.length)];
+            kissMessage.textContent = randomMessage;
+            
+            // Create floating kiss animation
+            createFloatingKiss(event.clientX, event.clientY);
+        }
+
+        function createFloatingKiss(x, y) {
+            const kiss = document.createElement('div');
+            kiss.innerHTML = '💋';
+            kiss.style.position = 'fixed';
+            kiss.style.left = x + 'px';
+            kiss.style.top = y + 'px';
+            kiss.style.fontSize = '2rem';
+            kiss.style.pointerEvents = 'none';
+            kiss.style.zIndex = '9999';
+            kiss.style.animation = 'floatUp 2s ease-out forwards';
+            document.body.appendChild(kiss);
+
+            setTimeout(() => kiss.remove(), 2000);
+        }
+
+        // Add floatUp animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes floatUp {
+                to {
+                    transform: translateY(-100px);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Game 3: Memory Matching Game
+        const memoryIcons = ['💕', '💖', '💗', '💝', '💘', '💞', '❤️', '🌹'];
+        let memoryCards = [];
+        let flippedCards = [];
+        let matchedPairs = 0;
+
+        function startMemoryGame() {
+            matchedPairs = 0;
+            flippedCards = [];
+            const grid = document.getElementById('memoryGrid');
+            grid.innerHTML = '';
+            document.getElementById('memoryMessage').textContent = '';
+
+            // Create pairs and shuffle
+            memoryCards = [...memoryIcons, ...memoryIcons]
+                .sort(() => Math.random() - 0.5)
+                .map((icon, index) => ({
+                    icon,
+                    id: index,
+                    flipped: false,
+                    matched: false
+                }));
+
+            // Create card elements
+            memoryCards.forEach((card, index) => {
+                const cardElement = document.createElement('div');
+                cardElement.className = 'memory-card';
+                cardElement.innerHTML = '<div class="card-back">❓</div>';
+                cardElement.dataset.index = index;
+                cardElement.addEventListener('click', () => flipCard(index));
+                grid.appendChild(cardElement);
+            });
+        }
+
+        function flipCard(index) {
+            if (flippedCards.length >= 2 || memoryCards[index].flipped || memoryCards[index].matched) {
+                return;
+            }
+
+            const card = memoryCards[index];
+            const cardElement = document.querySelectorAll('.memory-card')[index];
+            
+            card.flipped = true;
+            cardElement.classList.add('flipped');
+            cardElement.innerHTML = card.icon;
+            flippedCards.push(index);
+
+            if (flippedCards.length === 2) {
+                setTimeout(checkMatch, 800);
+            }
+        }
+
+        function checkMatch() {
+            const [index1, index2] = flippedCards;
+            const card1 = memoryCards[index1];
+            const card2 = memoryCards[index2];
+            const cardElement1 = document.querySelectorAll('.memory-card')[index1];
+            const cardElement2 = document.querySelectorAll('.memory-card')[index2];
+
+            if (card1.icon === card2.icon) {
+                card1.matched = true;
+                card2.matched = true;
+                cardElement1.classList.add('matched');
+                cardElement2.classList.add('matched');
+                matchedPairs++;
+
+                if (matchedPairs === memoryIcons.length) {
+                    setTimeout(() => {
+                        document.getElementById('memoryMessage').textContent = '🎉 You won! You know my heart so well! 💖';
+                    }, 500);
+                }
+            } else {
+                card1.flipped = false;
+                card2.flipped = false;
+                cardElement1.classList.remove('flipped');
+                cardElement2.classList.remove('flipped');
+                cardElement1.innerHTML = '<div class="card-back">❓</div>';
+                cardElement2.innerHTML = '<div class="card-back">❓</div>';
+            }
+
+            flippedCards = [];
+        }
+
+        // Game 4: Love Quiz
+        const quizQuestions = [
+            {
+                question: "What's my favorite thing about you?",
+                options: ["Your smile", "Your laugh", "Your kindness", "Everything!"],
+                correct: 3
+            },
+            {
+                question: "What makes me happiest?",
+                options: ["Spending time with you", "Eating biriyani", "Watching movies", "Sleeping"],
+                correct: 0
+            },
+            {
+                question: "What's our favorite thing to do together?",
+                options: ["Watch movies", "drink together", "sleep together", "All of the above"],
+                correct: 3
+            },
+            {
+                question: "How much do I love you?",
+                options: ["A lot", "So much", "infinity", "DOMMMMMMMEEEEEEE"],
+                correct: 3
+            }
+        ];
+
+        let currentQuizQuestion = 0;
+        let quizScore = 0;
+
+        function startQuiz() {
+            currentQuizQuestion = 0;
+            quizScore = 0;
+            document.getElementById('quizStartBtn').style.display = 'none';
+            document.getElementById('quizMessage').textContent = '';
+            showQuizQuestion();
+        }
+
+        function showQuizQuestion() {
+            if (currentQuizQuestion >= quizQuestions.length) {
+                endQuiz();
+                return;
+            }
+
+            const question = quizQuestions[currentQuizQuestion];
+            document.getElementById('quizQuestion').textContent = question.question;
+            
+            const optionsContainer = document.getElementById('quizOptions');
+            optionsContainer.innerHTML = '';
+
+            question.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'quiz-option';
+                optionElement.textContent = option;
+                optionElement.onclick = () => selectQuizAnswer(index);
+                optionsContainer.appendChild(optionElement);
+            });
+        }
+
+        function selectQuizAnswer(selectedIndex) {
+            const question = quizQuestions[currentQuizQuestion];
+            const options = document.querySelectorAll('.quiz-option');
+            
+            options.forEach((option, index) => {
+                option.style.pointerEvents = 'none';
+                if (index === question.correct) {
+                    option.classList.add('correct');
+                } else if (index === selectedIndex) {
+                    option.classList.add('wrong');
+                }
+            });
+
+            if (selectedIndex === question.correct) {
+                quizScore++;
+            }
+
+            setTimeout(() => {
+                currentQuizQuestion++;
+                showQuizQuestion();
+            }, 1500);
+        }
+
+        function endQuiz() {
+            document.getElementById('quizQuestion').textContent = '';
+            document.getElementById('quizOptions').innerHTML = '';
+            
+            let message = '';
+            if (quizScore === quizQuestions.length) {
+                message = `🎉 Perfect score! You know me so well! ${quizScore}/${quizQuestions.length} 💖`;
+            } else if (quizScore >= quizQuestions.length / 2) {
+                message = `Great job! You got ${quizScore}/${quizQuestions.length}! 💕`;
+            } else {
+                message = `You got ${quizScore}/${quizQuestions.length}. We'll make more memories together! 💝`;
+            }
+            
+            document.getElementById('quizMessage').textContent = message;
+            document.getElementById('quizStartBtn').style.display = 'inline-block';
+            document.getElementById('quizStartBtn').textContent = 'Play Again!';
+        }
+    </script>
+</body>
+</html>
